@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TripMate 360 - Travel Planner</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f3ee;
+    color: #243447;
+}
+
+.sidebar {
+    width: 240px;
+    height: 100vh;
+    background: #102a43;
+    color: white;
+    position: fixed;
+    padding: 25px 18px;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.logo span {
+    color: #e9b872;
+}
+
+.tagline {
+    font-size: 10px;
+    color: #bdcbd8;
+    margin-bottom: 35px;
+}
+
+.sidebar h4 {
+    color: #91a6ba;
+    font-size: 11px;
+    margin-bottom: 15px;
+}
+
+.sidebar button {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 7px;
+    background: transparent;
+    border: none;
+    color: white;
+    text-align: left;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.sidebar button:hover,
+.sidebar button.active {
+    background: #24506d;
+}
+
+main {
+    margin-left: 240px;
+    padding: 30px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.topbar input {
+    padding: 12px;
+    width: 300px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.hero {
+    background: linear-gradient(90deg, #102a43, #1d7180);
+    padding: 35px;
+    color: white;
+    border-radius: 15px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    margin-bottom: 10px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.heading {
+    margin-bottom: 20px;
+}
+
+.heading h2 {
+    color: #102a43;
+    margin-bottom: 7px;
+}
+
+.heading p {
+    color: #718096;
+    font-size: 13px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 13px;
+    border: 1px solid #e7eaf0;
+}
+
+.card p {
+    color: #718096;
+    font-size: 13px;
+}
+
+.card h2 {
+    color: #102a43;
+    margin-top: 12px;
+    font-size: 24px;
+}
+
+.section {
+    background: white;
+    padding: 22px;
+    border-radius: 13px;
+    margin-bottom: 20px;
+    border: 1px solid #e7eaf0;
+}
+
+.section h3 {
+    color: #102a43;
+    margin-bottom: 18px;
+}
+
+.columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+button.primary {
+    background: #1d7180;
+    color: white;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+button.primary:hover {
+    background: #155967;
+}
+
+input, select {
+    padding: 11px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    width: 100%;
+    margin: 7px 0 15px;
+}
+
+label {
+    font-size: 13px;
+    color: #536579;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+}
+
+th {
+    color: #718096;
+}
+
+.delete {
+    background: #ffe9e7;
+    color: #c0392b;
+    border: none;
+    padding: 7px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.trip-item, .expense-item {
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+}
+
+.destination-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.destination {
+    height: 110px;
+    border-radius: 10px;
+    background: #1d7180;
+    color: white;
+    display: flex;
+    align-items: end;
+    padding: 12px;
+    font-weight: bold;
+    background-size: cover;
+    background-position: center;
+}
+
+.progress {
+    height: 12px;
+    background: #eee;
+    border-radius: 10px;
+    margin: 15px 0;
+    overflow: hidden;
+}
+
+.progress span {
+    display: block;
+    height: 100%;
+    background: #1d7180;
+}
+
+@media(max-width:850px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .columns {
+        grid-template-columns: 1fr;
+    }
+    .destination-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width:600px) {
+    .sidebar {
+        width: 65px;
+        padding: 15px 5px;
+    }
+    .logo {
+        font-size: 12px;
+        writing-mode: vertical-rl;
+    }
+    .tagline, .sidebar h4 {
+        display: none;
+    }
+    .sidebar button {
+        font-size: 0;
+        text-align: center;
+        padding: 12px 3px;
+    }
+    .sidebar button::first-letter {
+        font-size: 17px;
+    }
+    main {
+        margin-left: 65px;
+        padding: 15px;
+    }
+    .topbar input {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="logo">✈ TripMate <span>360</span></div>
+    <div class="tagline">PLAN • TRACK • TRAVEL SMARTER</div>
+
+    <h4>MAIN MENU</h4>
+
+    <button class="active" onclick="showPage('dashboard',this)">▦ Dashboard</button>
+    <button onclick="showPage('trips',this)">🧳 My Trips</button>
+    <button onclick="showPage('itinerary',this)">🗺 Itinerary Planner</button>
+    <button onclick="showPage('expenses',this)">₹ Expense Tracker</button>
+    <button onclick="showPage('budget',this)">◷ Budget Planner</button>
+</aside>
+
+<main>
+
+<div class="topbar">
+    <input type="text" placeholder="Search your travel plans..." id="search">
+    <b>Welcome, Traveller!</b>
+</div>
+
+<!-- DASHBOARD -->
+
+<section class="page active" id="dashboard">
+
+<div class="hero">
+    <h1>Your Next Adventure Starts Here!</h1>
+    <p>Plan your journey. Track your expenses. Travel smarter.</p>
+</div>
+
+<div class="heading">
+    <h2>Dashboard</h2>
+    <p>Your complete travel overview.</p>
+</div>
+
+<div class="stats">
+    <div class="card">
+        <p>Total Trips</p>
+        <h2 id="totalTrips">0</h2>
+    </div>
+
+    <div class="card">
+        <p>Total Budget</p>
+        <h2 id="totalBudget">₹0</h2>
+    </div>
+
+    <div class="card">
+        <p>Total Expenses</p>
+        <h2 id="totalExpenses">₹0</h2>
+    </div>
+
+    <div class="card">
+        <p>Budget Left</p>
+        <h2 id="budgetLeft">₹0</h2>
+    </div>
+</div>
+
+<div class="columns">
+
+<div class="section">
+    <h3>Upcoming Trips</h3>
+    <div id="dashboardTrips">No trips added yet.</div>
+</div>
+
+<div class="section">
+    <h3>Recent Expenses</h3>
+    <div id="dashboardExpenses">No expenses added yet.</div>
+</div>
+
+</div>
+
+<div class="section">
+    <h3>Popular Destinations</h3>
+
+    <div class="destination-grid">
+        <div class="destination" style="background-image:url('https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=500')">Switzerland</div>
+        <div class="destination" style="background-image:url('https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=500')">Japan</div>
+        <div class="destination" style="background-image:url('https://images.unsplash.com/photo-1528181304800-259b08848526?w=500')">Thailand</div>
+        <div class="destination" style="background-image:url('https://images.unsplash.com/photo-1476610182048-b716b8518aae?w=500')">Iceland</div>
+    </div>
+</div>
+
+</section>
+
+<!-- MY TRIPS -->
+
+<section class="page" id="trips">
+
+<div class="heading">
+    <h2>My Trips</h2>
+    <p>Create and manage your travel plans.</p>
+</div>
+
+<div class="section">
+    <h3>Add New Trip</h3>
+
+    <form id="tripForm">
+
+        <label>Trip Name</label>
+        <input id="tripName" placeholder="Example: Ooty Weekend" required>
+
+        <label>Destination</label>
+        <input id="tripPlace" placeholder="Example: Ooty, Tamil Nadu" required>
+
+        <label>Start Date</label>
+        <input id="tripDate" type="date" required>
+
+        <label>End Date</label>
+        <input id="tripEnd" type="date" required>
+
+        <label>Budget (₹)</label>
+        <input id="tripBudget" type="number" min="0" required>
+
+        <button class="primary">Save Trip</button>
+
+    </form>
+</div>
+
+<div class="section">
+    <h3>My Travel Plans</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Trip</th>
+                <th>Destination</th>
+                <th>Date</th>
+                <th>Budget</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="tripsTable"></tbody>
+    </table>
+</div>
+
+</section>
+
+<!-- ITINERARY -->
+
+<section class="page" id="itinerary">
+
+<div class="heading">
+    <h2>Itinerary Planner</h2>
+    <p>Organise your travel activities day by day.</p>
+</div>
+
+<div class="section">
+    <h3>Add Activity</h3>
+
+    <form id="planForm">
+
+        <label>Date</label>
+        <input type="date" id="planDate" required>
+
+        <label>Place / Activity</label>
+        <input id="planPlace" placeholder="Example: Visit the beach" required>
+
+        <label>Time</label>
+        <input type="time" id="planTime">
+
+        <button class="primary">Add Activity</button>
+
+    </form>
+</div>
+
+<div class="section">
+    <h3>My Itinerary</h3>
+    <div id="plansList">No activities added.</div>
+</div>
+
+</section>
+
+<!-- EXPENSE TRACKER -->
+
+<section class="page" id="expenses">
+
+<div class="heading">
+    <h2>Expense Tracker</h2>
+    <p>Track every rupee spent during your journey.</p>
+</div>
+
+<div class="section">
+    <h3>Add Expense</h3>
+
+    <form id="expenseForm">
+
+        <label>Description</label>
+        <input id="expenseName" placeholder="Example: Hotel Booking" required>
+
+        <label>Category</label>
+        <select id="expenseCategory">
+            <option>Accommodation</option>
+            <option>Food</option>
+            <option>Transport</option>
+            <option>Shopping</option>
+            <option>Activities</option>
+            <option>Other</option>
+        </select>
+
+        <label>Amount (₹)</label>
+        <input id="expenseAmount" type="number" min="1" required>
+
+        <label>Date</label>
+        <input id="expenseDate" type="date" required>
+
+        <button class="primary">Add Expense</button>
+
+    </form>
+</div>
+
+<div class="section">
+    <h3>Expense History</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Description</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Amount</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="expensesTable"></tbody>
+    </table>
+</div>
+
+</section>
+
+<!-- BUDGET PLANNER -->
+
+<section class="page" id="budget">
+
+<div class="heading">
+    <h2>Budget Planner</h2>
+    <p>Monitor your travel budget and savings.</p>
+</div>
+
+<div class="section">
+    <h3>Overall Travel Budget</h3>
+
+    <h1 id="budgetTotal">₹0</h1>
+
+    <p>Total Budget</p>
+
+    <div class="progress">
+        <span id="budgetBar" style="width:0%"></span>
+    </div>
+
+    <p>Spent: <b id="budgetSpent">₹0</b></p>
+    <br>
+    <p>Remaining: <b id="budgetRemaining">₹0</b></p>
+    <br>
+    <p id="budgetMessage">Add trips and expenses to view your budget.</p>
+</div>
+
+</section>
+
+</main>
+
+<script>
+
+// LOAD SAVED DATA
+
+let trips = JSON.parse(localStorage.getItem("trips")) || [];
+let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
+let plans = JSON.parse(localStorage.getItem("plans")) || [];
+
+function money(value) {
+    return "₹" + Number(value).toLocaleString("en-IN");
+}
+
+function safe(value) {
+    return String(value).replace(/[&<>"']/g, char =>
+        ({
+            "&":"&amp;",
+            "<":"&lt;",
+            ">":"&gt;",
+            '"':"&quot;",
+            "'":"&#39;"
+        })[char]
+    );
+}
+
+// NAVIGATION
+
+function showPage(page, button) {
+
+    document.querySelectorAll(".page").forEach(section => {
+        section.classList.remove("active");
+    });
+
+    document.getElementById(page).classList.add("active");
+
+    document.querySelectorAll(".sidebar button").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    if(button) button.classList.add("active");
+}
+
+// ADD TRIP
+
+document.getElementById("tripForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    let date = document.getElementById("tripDate").value;
+    let end = document.getElementById("tripEnd").value;
+
+    if(end < date) {
+        alert("End date must be after start date!");
+        return;
+    }
+
+    trips.push({
+        name: document.getElementById("tripName").value,
+        place: document.getElementById("tripPlace").value,
+        date: date,
+        end: end,
+        budget: Number(document.getElementById("tripBudget").value)
+    });
+
+    localStorage.setItem("trips", JSON.stringify(trips));
+
+    this.reset();
+    render();
+});
+
+// ADD EXPENSE
+
+document.getElementById("expenseForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    expenses.push({
+        name: document.getElementById("expenseName").value,
+        category: document.getElementById("expenseCategory").value,
+        amount: Number(document.getElementById("expenseAmount").value),
+        date: document.getElementById("expenseDate").value
+    });
+
+    localStorage.setItem("expenses", JSON.stringify(expenses));
+
+    this.reset();
+    render();
+});
+
+// ADD ITINERARY
+
+document.getElementById("planForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    plans.push({
+        date: document.getElementById("planDate").value,
+        place: document.getElementById("planPlace").value,
+        time: document.getElementById("planTime").value
+    });
+
+    localStorage.setItem("plans", JSON.stringify(plans));
+
+    this.reset();
+    render();
+});
+
+// DELETE FUNCTIONS
+
+function deleteTrip(index) {
+
+    if(confirm("Delete this trip?")) {
+        trips.splice(index, 1);
+        localStorage.setItem("trips", JSON.stringify(trips));
+        render();
+    }
+}
+
+function deleteExpense(index) {
+
+    if(confirm("Delete this expense?")) {
+        expenses.splice(index, 1);
+        localStorage.setItem("expenses", JSON.stringify(expenses));
+        render();
+    }
+}
+
+function deletePlan(index) {
+
+    if(confirm("Delete this activity?")) {
+        plans.splice(index, 1);
+        localStorage.setItem("plans", JSON.stringify(plans));
+        render();
+    }
+}
+
+// UPDATE DASHBOARD AND TABLES
+
+function render() {
+
+    let totalBudget = trips.reduce((sum, t) => sum + t.budget, 0);
+
+    let totalExpenses = expenses.reduce((sum, e) => sum + e.amount, 0);
+
+    let remaining = totalBudget - totalExpenses;
+
+    document.getElementById("totalTrips").textContent = trips.length;
+
+    document.getElementById("totalBudget").textContent = money(totalBudget);
+
+    document.getElementById("totalExpenses").textContent = money(totalExpenses);
+
+    document.getElementById("budgetLeft").textContent = money(remaining);
+
+    // DASHBOARD TRIPS
+
+    document.getElementById("dashboardTrips").innerHTML =
+        trips.slice().reverse().map(t => `
+            <div class="trip-item">
+                <b>${safe(t.name)}</b><br>
+                ${safe(t.place)}<br>
+                ${safe(t.date)} - ${safe(t.end)}
+            </div>
+        `).join("") || "No trips added yet.";
+
+    // DASHBOARD EXPENSES
+
+    document.getElementById("dashboardExpenses").innerHTML =
+        expenses.slice().reverse().slice(0,5).map(e => `
+            <div class="expense-item">
+                <b>${safe(e.name)}</b><br>
+                ${safe(e.category)} - ${money(e.amount)}
+            </div>
+        `).join("") || "No expenses added yet.";
+
+    // TRIPS TABLE
+
+    document.getElementById("tripsTable").innerHTML =
+        trips.map((t,i) => `
+            <tr>
+                <td>${safe(t.name)}</td>
+                <td>${safe(t.place)}</td>
+                <td>${safe(t.date)} - ${safe(t.end)}</td>
+                <td>${money(t.budget)}</td>
+                <td><button class="delete" onclick="deleteTrip(${i})">Delete</button></td>
+            </tr>
+        `).join("");
+
+    // EXPENSE TABLE
+
+    document.getElementById("expensesTable").innerHTML =
+        expenses.map((e,i) => `
+            <tr>
+                <td>${safe(e.name)}</td>
+                <td>${safe(e.category)}</td>
+                <td>${safe(e.date)}</td>
+                <td>${money(e.amount)}</td>
+                <td><button class="delete" onclick="deleteExpense(${i})">Delete</button></td>
+            </tr>
+        `).join("");
+
+    // ITINERARY
+
+    document.getElementById("plansList").innerHTML =
+        plans.map((p,i) => `
+            <div class="trip-item">
+                <b>${safe(p.place)}</b><br>
+                ${safe(p.date)} ${safe(p.time)}
+                <button class="delete" onclick="deletePlan(${i})">Delete</button>
+            </div>
+        `).join("") || "No activities added yet.";
+
+    // BUDGET PLANNER
+
+    document.getElementById("budgetTotal").textContent = money(totalBudget);
+
+    document.getElementById("budgetSpent").textContent = money(totalExpenses);
+
+    document.getElementById("budgetRemaining").textContent = money(remaining);
+
+    let percentage = totalBudget > 0
+        ? Math.min(100, totalExpenses / totalBudget * 100)
+        : 0;
+
+    document.getElementById("budgetBar").style.width = percentage + "%";
+
+    document.getElementById("budgetMessage").textContent =
+        totalBudget === 0
+        ? "Add a trip to start planning your budget."
+        : remaining >= 0
+        ? "You have " + money(remaining) + " remaining."
+        : "You exceeded your budget by " + money(Math.abs(remaining));
+}
+
+// INITIAL DISPLAY
+
+render();
+
+</script>
+
+</body>
+</html>
